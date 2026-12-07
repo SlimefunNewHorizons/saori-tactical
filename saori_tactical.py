@@ -155,7 +155,7 @@ class SaoriTacticalCore:
         context_str = "\n\n".join(context_parts)
 
         # 4. Inferencia Local en RTX 4060 con contexto RAG inyectado
-        if self.llm.is_available():
+        if self.llm.is_available(role=target_role):
             llm_response = self.llm.generate(prompt=q_clean, context=context_str, role=target_role)
             final_response = llm_response
         elif context_str:
@@ -364,7 +364,7 @@ def interactive_cli():
                 print(f" {active_mark} [{k.upper()}]: {info['name']} ({info['model']})")
                 print(f"      {info['description']}")
             
-            new_role = input("\nEscriba el rol a activar (tactical / coder / analyst): ").strip().lower()
+            new_role = input("\nSelect role to activate (tactical / coder / analyst / ergo): ").strip().lower()
             if new_role in MODEL_FLEET:
                 core.set_ai_role(new_role)
                 print(f"✅ Rol cambiado exitosamente a: {MODEL_FLEET[new_role]['name']}")
@@ -403,7 +403,7 @@ def main():
     parser = argparse.ArgumentParser(description="SAORI TACTICAL // Emergency, Survival & RF AI Operator")
     parser.add_argument("command", nargs="?", choices=["query", "radio", "morse", "wiki", "pc", "role", "unload", "web", "android", "mesh"], help="Comando rápido de ejecución directa")
     parser.add_argument("args", nargs="*", help="Argumentos del comando")
-    parser.add_argument("--role", type=str, default="tactical", choices=["tactical", "coder", "analyst"], help="Rol de modelo IA a emplear")
+    parser.add_argument("--role", type=str, default="tactical", choices=list(MODEL_FLEET.keys()), help="Rol de modelo IA a emplear")
     parser.add_argument("--port", type=int, default=8090, help="Puerto del servidor web táctico")
     parser.add_argument("--voice", action="store_true", help="Activar respuesta por voz")
     parser.add_argument("--audio", action="store_true", help="Reproducir beeps de audio Morse")

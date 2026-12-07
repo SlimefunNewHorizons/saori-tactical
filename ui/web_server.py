@@ -299,6 +299,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <button class="role-btn active" id="btnRoleTactical" onclick="setAiRole('tactical')">🚨 TACTICAL (3B)</button>
             <button class="role-btn" id="btnRoleCoder" onclick="setAiRole('coder')">💻 CODER (3B)</button>
             <button class="role-btn" id="btnRoleAnalyst" onclick="setAiRole('analyst')">🧠 ANALYST (1.5B)</button>
+            <button class="role-btn" id="btnRoleErgo" onclick="setAiRole('ergo')">☁️ ERGO (1.1T Cloud)</button>
         </div>
     </div>
 

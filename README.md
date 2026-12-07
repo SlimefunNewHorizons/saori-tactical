@@ -63,6 +63,7 @@ Unlike monolithic setups, SAORI TACTICAL splits contingency problem-solving acro
 | **TACTICAL** | `llama3.2:3b` | 3.21B | [Llama 3.2 3B on Ollama](https://ollama.com/library/llama3.2:3b) | MARCH military triage, trauma medicine, water purification, disaster protocols, and radio frequencies. |
 | **CODER** | `qwen2.5-coder:3b` | 3.09B | [Qwen 2.5 Coder 3B on Ollama](https://ollama.com/library/qwen2.5-coder:3b) | Windows systems engineering, PowerShell/Python scripting, hardware diagnostics, and offline network repair. |
 | **ANALYST** | `deepseek-r1:1.5b` | 1.78B | [DeepSeek R1 1.5B on Ollama](https://ollama.com/library/deepseek-r1:1.5b) | Deductive reasoning, complex problem breakdown, and critical contingency planning. |
+| **ERGO** | `amazon.ergo-1.0` | 1.1T MoE (55B active) | [Amazon Ergo on Hugging Face / Bedrock](https://huggingface.co/Amazon-FMR/Ergo) | Remote cloud inference via Amazon Bedrock (`AWS_BEARER_TOKEN_BEDROCK` / `boto3`) or `ERGO_API_URL` (zero local weight download). |
 
 ### Zero-VRAM Hogging Doctrine
 1. **On-Demand Inference**: Models are loaded into GPU VRAM only at the moment the operator issues a query.
@@ -193,6 +194,7 @@ saori.bat mesh send "SITREP 01: Perimeter secure, generator online"
 :: 9. VRAM & MODEL FLEET CONTROL
 saori.bat role coder
 saori.bat role analyst
+saori.bat role ergo
 saori.bat role tactical
 saori.bat unload
 

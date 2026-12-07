@@ -63,7 +63,9 @@ Unlike monolithic setups, SAORI TACTICAL splits contingency problem-solving acro
 | **TACTICAL** | `llama3.2:3b` | 3.21B | [Llama 3.2 3B on Ollama](https://ollama.com/library/llama3.2:3b) | MARCH military triage, trauma medicine, water purification, disaster protocols, and radio frequencies. |
 | **CODER** | `qwen2.5-coder:3b` | 3.09B | [Qwen 2.5 Coder 3B on Ollama](https://ollama.com/library/qwen2.5-coder:3b) | Windows systems engineering, PowerShell/Python scripting, hardware diagnostics, and offline network repair. |
 | **ANALYST** | `deepseek-r1:1.5b` | 1.78B | [DeepSeek R1 1.5B on Ollama](https://ollama.com/library/deepseek-r1:1.5b) | Deductive reasoning, complex problem breakdown, and critical contingency planning. |
-| **ERGO** | `amazon.ergo-1.0` | 1.1T MoE (55B active) | [Amazon Ergo on Hugging Face / Bedrock](https://huggingface.co/Amazon-FMR/Ergo) | Remote cloud inference via Amazon Bedrock (`AWS_BEARER_TOKEN_BEDROCK` / `boto3`) or `ERGO_API_URL` (zero local weight download). |
+| **ERGO-MXFP4** | `Amazon-FMR/Ergo` (~626 GB) | 1.1T MoE (55B active) | [Amazon-FMR/Ergo (MXFP4)](https://huggingface.co/Amazon-FMR/Ergo) | Local vLLM / SGLang / llama.cpp (`127.0.0.1:8000`) or Ollama 4-bit tier (never auto-downloaded). |
+| **ERGO-MXFP8** | `Amazon-FMR/Ergo-mxfp8` (~1.17 TB) | 1.1T MoE (55B active) | [Amazon-FMR/Ergo-mxfp8](https://huggingface.co/Amazon-FMR/Ergo-mxfp8) | Local vLLM / SGLang 8-bit tier for multi-GPU / high-RAM hosts (never auto-downloaded). |
+| **ERGO-BF16** | `Amazon-FMR/Ergo-bf16` (~2.22 TB) | 1.1T MoE (55B active) | [Amazon-FMR/Ergo-bf16](https://huggingface.co/Amazon-FMR/Ergo-bf16) | Local full-precision BF16 tier for datacenter / cluster hosts (never auto-downloaded). |
 
 ### Zero-VRAM Hogging Doctrine
 1. **On-Demand Inference**: Models are loaded into GPU VRAM only at the moment the operator issues a query.
@@ -194,7 +196,9 @@ saori.bat mesh send "SITREP 01: Perimeter secure, generator online"
 :: 9. VRAM & MODEL FLEET CONTROL
 saori.bat role coder
 saori.bat role analyst
-saori.bat role ergo
+saori.bat role ergo-mxfp4
+saori.bat role ergo-mxfp8
+saori.bat role ergo-bf16
 saori.bat role tactical
 saori.bat unload
 

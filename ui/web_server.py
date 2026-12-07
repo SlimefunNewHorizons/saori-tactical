@@ -299,7 +299,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <button class="role-btn active" id="btnRoleTactical" onclick="setAiRole('tactical')">🚨 TACTICAL (3B)</button>
             <button class="role-btn" id="btnRoleCoder" onclick="setAiRole('coder')">💻 CODER (3B)</button>
             <button class="role-btn" id="btnRoleAnalyst" onclick="setAiRole('analyst')">🧠 ANALYST (1.5B)</button>
-            <button class="role-btn" id="btnRoleErgo" onclick="setAiRole('ergo')">☁️ ERGO (1.1T Cloud)</button>
+            <button class="role-btn" id="btnRoleErgoMxfp4" onclick="setAiRole('ergo-mxfp4')">⚡ ERGO MXFP4 (626GB)</button>
+            <button class="role-btn" id="btnRoleErgoMxfp8" onclick="setAiRole('ergo-mxfp8')">⚡ ERGO MXFP8 (1.17TB)</button>
+            <button class="role-btn" id="btnRoleErgoBf16" onclick="setAiRole('ergo-bf16')">⚡ ERGO BF16 (2.22TB)</button>
         </div>
     </div>
 

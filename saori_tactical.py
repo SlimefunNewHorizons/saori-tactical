@@ -364,7 +364,7 @@ def interactive_cli():
                 print(f" {active_mark} [{k.upper()}]: {info['name']} ({info['model']})")
                 print(f"      {info['description']}")
             
-            new_role = input("\nSelect role to activate (tactical / coder / analyst / ergo): ").strip().lower()
+            new_role = input("\nSelect role (tactical / coder / analyst / ergo / ergo-mxfp4 / ergo-mxfp8 / ergo-bf16): ").strip().lower()
             if new_role in MODEL_FLEET:
                 core.set_ai_role(new_role)
                 print(f"✅ Rol cambiado exitosamente a: {MODEL_FLEET[new_role]['name']}")

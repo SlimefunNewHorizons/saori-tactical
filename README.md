@@ -17,86 +17,86 @@
 
 ---
 
-## 1. RESUMEN EJECUTIVO Y DOCTRINA DE OPERACION
+## 1. EXECUTIVE SUMMARY & OPERATING DOCTRINE
 
-SAORI TACTICAL es una estacion de inteligencia local soberana disenada para operar en escenarios de fallo catastrofico de infraestructura civil:
-* Blackout electrico total y corte prolongado de red publica.
-* Caida de conectividad WAN, colapso de fibra optica y destruccion de torres de telefonia celular.
-* Aislamiento geografico y necesidad de telecomunicaciones tacticas en radiofrecuencia (VHF/UHF, HF, Morse, APRS).
-* Operacion continua sobre fuentes de energia de contingencia (baterias de ciclo profundo, paneles solares sin regulador o alternador de vehiculo en ralenti).
+SAORI TACTICAL is a sovereign local intelligence station designed to operate in catastrophic civilian infrastructure failure scenarios:
+* Total electrical blackout and prolonged public grid outage.
+* WAN connectivity failure, fiber-optic collapse, and cellular tower loss.
+* Geographic isolation and tactical RF telecommunications needs (VHF/UHF, HF, Morse, APRS).
+* Continuous operation on contingency power sources (deep-cycle batteries, unregulated solar panels, or idling vehicle alternators).
 
-El sistema se ejecuta localmente acelerado por GPU (NVIDIA RTX 4060 8GB / CUDA) o CPU x86_64 / ARM64, implementando una **Politica Estricta de Cero Retencion de Memoria (Zero-VRAM Hogging)** para evitar la degradacion termica y el consumo parasito de energia.
+The system runs locally accelerated by GPU (NVIDIA RTX 4060 8GB / CUDA) or x86_64 / ARM64 CPU, enforcing a strict **Zero-VRAM Hogging Policy** to prevent thermal throttling and parasitic power draw.
 
 ---
 
-## 2. ARQUITECTURA DEL SISTEMA
+## 2. SYSTEM ARCHITECTURE
 
 ```
 +-----------------------------------------------------------------------------+
 |                          SAORI TACTICAL SYSTEM CORE                         |
 +-----------------------------------------------------------------------------+
 |                                                                             |
-|  [CENTINELA DE RED]          [MODULO HARDWARE & PC]       [PUENTE ANDROID]  |
-|  Failover Multi-Interfaz     Monitoreo Bateria / UPS      Sensores ADB      |
-|  Ethernet / Wi-Fi / Tether   Telemetria CPU / RAM / VRAM  Signal RSRP dBm   |
+|  [NETWORK SENTINEL]          [HARDWARE & PC MODULE]       [ANDROID BRIDGE]  |
+|  Multi-Interface Failover    Battery / UPS Monitoring     ADB Sensors       |
+|  Ethernet / Wi-Fi / Tether   CPU / RAM / VRAM Telemetry   RSRP Signal dBm   |
 |                                                                             |
-|  [BAUL TACTICO & GRAFO]      [WIKI INGENIERIA CAMPO]      [ESTUDIO RF/MORSE]|
-|  Protocolos Trauma MARCH     12 Planos Constructivos      Traduccion Auto   |
-|  Grafo Cero Tokens (<5ms)    Filtros / Antenas / Energia  Audio 44.1kHz WAV |
+|  [TACTICAL VAULT & GRAPH]    [FIELD ENGINEERING WIKI]     [RF/MORSE STUDIO] |
+|  MARCH Trauma Protocols      13 Construction Blueprints   Auto Translation  |
+|  Zero-Token Graph (<5ms)     Filters / Antennas / Power   44.1kHz WAV Audio |
 |                                                                             |
-|  [FLOTA MULTI-MODELO]        [ZERO-VRAM CONTROLLER]       [MALLA P2P MESH]  |
-|  Llama 3.2 3B (Tactico)      keep_alive: 1m               Broadcast UDP     |
-|  Qwen 2.5 Coder (SRE/Win)    Auto-purga inmediata 0 MB    Store-and-Forward |
-|  DeepSeek R1 (Analista)      Descarga total al salir      Buzon SITREP      |
+|  [MULTI-MODEL FLEET]         [ZERO-VRAM CONTROLLER]       [P2P MESH NETWORK]|
+|  Llama 3.2 3B (Tactical)     keep_alive: 1m               UDP Broadcast     |
+|  Qwen 2.5 Coder (SRE/Win)    Immediate 0 MB auto-purge    Store-and-Forward |
+|  DeepSeek R1 (Analyst)       Full unload on exit          SITREP Mailbox    |
 |                                                                             |
 +-----------------------------------------------------------------------------+
 ```
 
 ---
 
-## 3. FLOTA MULTI-MODELO LOCAL & POLITICA ZERO-VRAM
+## 3. LOCAL MULTI-MODEL FLEET & ZERO-VRAM POLICY
 
-A diferencia de sistemas monoliticos, SAORI TACTICAL segmenta la resolucion de contingencias en tres roles de inteligencia artificial local:
+Unlike monolithic setups, SAORI TACTICAL splits contingency problem-solving across three local AI roles:
 
-| Rol Táctico | Identificador del Modelo | Parámetros | Enlace al Modelo Oficial | Propósito Operativo |
+| Tactical Role | Model Identifier | Parameters | Official Model Link | Operational Purpose |
 | :--- | :--- | :---: | :--- | :--- |
-| **TACTICAL** | `llama3.2:3b` | 3.21B | [Llama 3.2 3B en Ollama](https://ollama.com/library/llama3.2:3b) | Triage militar MARCH, medicina de trauma, potabilizacion de agua, protocolos de desastres y frecuencias de radio. |
-| **CODER** | `qwen2.5-coder:3b` | 3.09B | [Qwen 2.5 Coder 3B en Ollama](https://ollama.com/library/qwen2.5-coder:3b) | Ingenieria de sistemas en Windows, scripting PowerShell/Python, diagnostico de hardware y reparacion de red sin internet. |
-| **ANALYST** | `deepseek-r1:1.5b` | 1.78B | [DeepSeek R1 1.5B en Ollama](https://ollama.com/library/deepseek-r1:1.5b) | Razonamiento logico deductivo, desglose de problemas complejos y planificacion de contingencias criticas. |
+| **TACTICAL** | `llama3.2:3b` | 3.21B | [Llama 3.2 3B on Ollama](https://ollama.com/library/llama3.2:3b) | MARCH military triage, trauma medicine, water purification, disaster protocols, and radio frequencies. |
+| **CODER** | `qwen2.5-coder:3b` | 3.09B | [Qwen 2.5 Coder 3B on Ollama](https://ollama.com/library/qwen2.5-coder:3b) | Windows systems engineering, PowerShell/Python scripting, hardware diagnostics, and offline network repair. |
+| **ANALYST** | `deepseek-r1:1.5b` | 1.78B | [DeepSeek R1 1.5B on Ollama](https://ollama.com/library/deepseek-r1:1.5b) | Deductive reasoning, complex problem breakdown, and critical contingency planning. |
 
-### Doctrina Zero-VRAM Hogging
-1. **Inferencia Bajo Demanda**: Los modelos se cargan en la VRAM de la GPU solo en el instante en que el operador emite una consulta.
-2. **Auto-Descarga (keep_alive: 1m)**: Cada llamada de inferencia instruye al motor a descargar automaticamente el modelo de la memoria de video tras 60 segundos de inactividad.
-3. **Purga Forzada Inmediata (0 MB)**: La instruccion `unload` fuerza a Ollama a purgar inmediatamente la GPU, garantizando **0 MB de VRAM ocupada**.
-4. **Cierre Limpio**: Al salir de la consola interactiva con `q`, SAORI Tactical ejecuta una purga integral antes de finalizar el proceso.
+### Zero-VRAM Hogging Doctrine
+1. **On-Demand Inference**: Models are loaded into GPU VRAM only at the moment the operator issues a query.
+2. **Auto-Unload (`keep_alive: 1m`)**: Every inference call instructs the runtime to automatically unload the model from video memory after 60 seconds of inactivity.
+3. **Immediate Forced Purge (0 MB)**: The `unload` command forces Ollama to immediately purge the GPU, guaranteeing **0 MB of resident VRAM**.
+4. **Clean Shutdown**: When exiting the interactive console with `q`, SAORI Tactical runs a full purge before terminating.
 
-> **NOTA SOBRE LAYER OFFLOADING SECUENCIAL (AIRLLM):**  
-> AirLLM permite ejecutar modelos de 70B transfiriendo capa por capa desde un SSD NVMe a la GPU, pero genera a solo **0.5 tokens/segundo** y mantiene la CPU, bus PCIe y disco al 100% de uso continuo. En una contingencia operando con reserva de bateria o generador, un modelo cuantizado 3B en VRAM directa genera a **70+ tokens/segundo** en 2 segundos y apaga la GPU, maximizando la eficiencia por Watt.
+> **NOTE ON SEQUENTIAL LAYER OFFLOADING (AIRLLM):**  
+> AirLLM can run 70B models by streaming layers from an NVMe SSD to the GPU, but only achieves **~0.5 tokens/second** while keeping CPU, PCIe bus, and disk at 100% continuous load. In a contingency running on battery reserve or a generator, a quantized 3B model directly in VRAM generates **70+ tokens/second** in 2 seconds and lets the GPU idle, maximizing efficiency per Watt.
 
 ---
 
-## 4. INSTALACION Y DESPLIEGUE AUTOMATIZADO
+## 4. INSTALLATION & AUTOMATED DEPLOYMENT
 
-### Requisitos Minimos de Hardware
-* **CPU**: x86_64 multinucleo (Intel Core i5/i7/i9 o AMD Ryzen) o ARM64.
-* **Memoria RAM**: 8 GB minimo (16 GB recomendado).
-* **GPU**: Aceleradora NVIDIA compatible con CUDA (Recomendado: RTX 3060/4060 8GB o superior) o inferencia por CPU.
-* **Almacenamiento**: 10 GB de espacio libre en disco SSD.
-* **Sistema Operativo**: Windows 10/11, Linux (Ubuntu/Debian) o Android Termux.
+### Minimum Hardware Requirements
+* **CPU**: Multi-core x86_64 (Intel Core i5/i7/i9 or AMD Ryzen) or ARM64.
+* **RAM**: 8 GB minimum (16 GB recommended).
+* **GPU**: CUDA-capable NVIDIA GPU (Recommended: RTX 3060/4060 8GB or higher) or CPU inference.
+* **Storage**: 10 GB free SSD space.
+* **Operating System**: Windows 10/11, Linux (Ubuntu/Debian), or Android Termux.
 
-### Despliegue en Windows (Automatizado)
-Ejecutar el script instalador desde una consola con permisos estandar:
+### Windows Deployment (Automated)
+Run the installer script from a standard-permission terminal:
 ```cmd
 install.bat
 ```
-El instalador ejecuta secuencialmente:
-1. Verificacion de entorno Python 3.10+.
-2. Instalacion de dependencias de `requirements.txt`.
-3. Verificacion del motor Ollama (instalacion automatica si no existe).
-4. Descarga automatizada de la Flota Multi-Modelo (`llama3.2:3b`, `qwen2.5-coder:3b`, `deepseek-r1:1.5b`).
-5. Purga inicial de VRAM (0 MB residentes).
+The installer sequentially performs:
+1. Python 3.10+ environment check.
+2. Dependency installation from `requirements.txt`.
+3. Ollama engine check (automatic installation if missing).
+4. Automated download of the Multi-Model Fleet (`llama3.2:3b`, `qwen2.5-coder:3b`, `deepseek-r1:1.5b`).
+5. Initial VRAM purge (0 MB resident).
 
-### Despliegue en Linux / macOS / Android Termux (Automatizado)
+### Linux / macOS / Android Termux Deployment (Automated)
 ```bash
 chmod +x install.sh
 ./install.sh
@@ -104,62 +104,62 @@ chmod +x install.sh
 
 ---
 
-## 5. MODULOS OPERATIVOS
+## 5. OPERATIONAL MODULES
 
-### A. Radiofrecuencia, Estudio Morse y Fonetico (`radio/`)
-* **Traductor Bidireccional Automatico**: Identifica texto en lenguaje natural o codigo Morse y ejecuta la conversion simultanea con deletreo fonetico OACI / OTAN.
-* **Sintesis y Exportacion de Audio**: Sintetizador senoidal a 700 Hz con exportacion a archivo de audio PCM estandar WAV (16-bit 44.1 kHz) para transmision por equipos de radio.
-* **Frecuencias de Emergencia Preconfiguradas**:
-  * Bomberos Nacional: `155.000 VHF FM`
-  * Red Nacional de Emergencia (RNE): `154.570 VHF FM`
-  * SENAPRED Nacional: `7.150 MHz HF LSB`
-  * Radioaficionados CE3 / FEDERACHI: `146.520 VHF FM` / `7.090 MHz HF`
-  * Maritimo Canal 16: `156.800 VHF FM` (Mayday / Pan-Pan)
-  * Aeronautico Emergencia: `121.500 MHz AM`
-  * Banda Ciudadana CB: `Canal 9 (27.065 AM)` y `Canal 19 (27.185 AM)`
-  * Montana PMR446: `Canal 7 subtono 7 (446.08125 MHz)`
-* **Herramientas de Calculo**: Calculador de offset de repetidoras VHF (+0.600 MHz) y UHF (+5.000 MHz) y conversor de coordenadas a QTH Locator (Maidenhead).
+### A. RF Spectrum, Morse & Phonetic Studio (`radio/`)
+* **Automatic Bidirectional Translator**: Detects plain text or Morse code and converts simultaneously with ICAO / NATO phonetic spelling.
+* **Audio Synthesis & Export**: 700 Hz sine-wave synthesizer with standard 16-bit 44.1 kHz PCM WAV export for radio transmission.
+* **Preconfigured Emergency Frequencies**:
+  * National Fire Department (Bomberos): `155.000 VHF FM`
+  * National Emergency Network (RNE): `154.570 VHF FM`
+  * SENAPRED National: `7.150 MHz HF LSB`
+  * Amateur Radio CE3 / FEDERACHI: `146.520 VHF FM` / `7.090 MHz HF`
+  * Maritime Channel 16: `156.800 VHF FM` (Mayday / Pan-Pan)
+  * Aeronautical Emergency: `121.500 MHz AM`
+  * Citizens Band (CB): `Channel 9 (27.065 AM)` & `Channel 19 (27.185 AM)`
+  * Mountain PMR446: `Channel 7 CTCSS 7 (446.08125 MHz)`
+* **Calculation Tools**: VHF (`+0.600 MHz`) / UHF (`+5.000 MHz`) repeater offset calculator and coordinates-to-QTH Locator (Maidenhead) converter.
 
-### B. Malla P2P Cyberpunk & Store-and-Forward DTN (`comms/`)
-* **Descubrimiento Descentralizado por Broadcast UDP**: Descubrimiento automatico de nodos en subred local a traves del puerto `53530` sin enrutador comercial ni servidores DNS.
-* **Buzon Tactico Store-and-Forward**: Protocolo para redes con tolerancia a retardo (DTN). Los reportes de situacion (SITREP) se almacenan localmente en `data/mesh_mailbox.json` y se replican de forma asincrona cuando dos nodos entran en cobertura Wi-Fi Direct o Bluetooth.
+### B. Cyberpunk P2P Mesh & Store-and-Forward DTN (`comms/`)
+* **Decentralized UDP Broadcast Discovery**: Automatic local-subnet peer discovery over port `53530` without commercial routers or DNS servers.
+* **Tactical Store-and-Forward Mailbox**: Delay-Tolerant Networking (DTN) protocol. Situation reports (SITREPs) are queued locally in `data/mesh_mailbox.json` and replicated asynchronously whenever two nodes come within Wi-Fi Direct or Bluetooth range.
 
-### C. Estacion de Sensores Android ADB (`comms/android_bridge.py`)
-* Enlace con dispositivos moviles Android conectados por cable USB o Wi-Fi ADB.
-* Extraccion en tiempo real de potencia de senal celular LTE en dBm (RSRP/RSRQ), torre conectada y operador mediante volcado de telemetria.
-* Escaneo de redes Wi-Fi perimetrales utilizando el hardware de radio del smartphone sin interrumpir los adaptadores del PC.
+### C. Android ADB Sensor Station (`comms/android_bridge.py`)
+* Links with Android mobile devices over USB cable or Wi-Fi ADB.
+* Real-time extraction of cellular LTE signal strength in dBm (RSRP/RSRQ), connected cell tower, and carrier telemetry.
+* Perimeter Wi-Fi scanning using the smartphone's radio hardware without interrupting PC network adapters.
 
-### D. Wiki de Construccion e Ingenieria de Campo (`knowledge/offline_wiki.py`)
-Contiene 12 planos tecnicos integrados para construccion y supervivencia:
-1. `WIKI-ENERGIA-AUTO-12V-220V`: Generacion electrica continua con motor de automovil en ralenti (alternador 70A-120A e inversor 12V a 220V Onda Pura).
-2. `WIKI-INYECCION-CASA-LUCES`: Protocolo seguro de energizacion del circuito de alumbrado de una vivienda (aislamiento obligatorio de red publica para evitar electrocucion de tecnicos).
-3. `WIKI-ROUTER-12V-DIRECTO`: Alimentacion directa de routers y terminales ONT de fibra a 12V DC sin inversor (eliminando 25% de perdidas termicas).
-4. `WIKI-PANEL-SOLAR-EMERGENCIA`: Uso de paneles solares recuperados sin regulador de carga (diodo de bloqueo Schottky de 10A-15A y control a 14.4V).
-5. `WIKI-BANOS-SECOS-SANITARIOS`: Protocolo sanitario de dos baldes (Twin-Bucket) y mitigacion del 95% del mal olor con ceniza y carbon activado.
-6. `WIKI-ANTENA-CHATARRA-ZINC`: Fabricacion de dipolos y reflectores de esquina directivos (+12 dBi) con planchas de calamina/zinc y escombros.
-7. `WIKI-RED-CYBERPUNK-MESH-LOCAL`: Arquitectura de red mallada P2P para ciudadela aislada (Blackwall Citadel).
-8. `WIKI-ANTENA-SLIMJIM`: Antena omnidireccional VHF 2m (146 MHz) con cable coaxial (alcance triplicado de 3 km a 25 km).
-9. `WIKI-ANTENA-YAGI-3E`: Antena direccional de 3 elementos con ganancia de +7 dBi para enlaces a mas de 50 km usando cinta metrica de carpintero.
-10. `WIKI-FILTRO-BIOARENA`: Filtro lento de bio-arena, grava y carbon activado (20 litros/dia de purificacion bacteriana y mecanica).
-11. `WIKI-BANCO-12V-OFFGRID`: Instalacion de banco de baterias de ciclo profundo con fusibles de proteccion ANL.
-12. `WIKI-DESTILADOR-SOLAR`: Foso de condensacion solar para extraccion de 1.5 litros/dia de agua pura de tierra o agua salada.
-13. `WIKI-REFUGIO-AFRAME`: Trinchera termica con aislamiento por aire atrapado (+10 deg C interior a 0 deg C exterior sin fuego).
+### D. Field Engineering & Construction Wiki (`knowledge/offline_wiki.py`)
+Contains 13 built-in technical blueprints for off-grid construction and survival:
+1. `WIKI-ENERGIA-AUTO-12V-220V`: Continuous power generation from an idling vehicle engine (70A-120A alternator and 12V-to-220V pure sine wave inverter).
+2. `WIKI-INYECCION-CASA-LUCES`: Safe household lighting circuit backfeed protocol (mandatory grid isolation to prevent electrocuting lineworkers).
+3. `WIKI-ROUTER-12V-DIRECTO`: Direct 12V DC power for routers and fiber ONTs without an inverter (eliminating 25% conversion heat loss).
+4. `WIKI-PANEL-SOLAR-EMERGENCIA`: Using salvaged solar panels without a charge controller (10A-15A Schottky blocking diode and 14.4V regulation).
+5. `WIKI-BANOS-SECOS-SANITARIOS`: Twin-bucket dry sanitation protocol with 95% odor mitigation using ash and activated carbon.
+6. `WIKI-ANTENA-CHATARRA-ZINC`: Building dipoles and +12 dBi directional corner reflectors from corrugated zinc sheets and scrap metal.
+7. `WIKI-RED-CYBERPUNK-MESH-LOCAL`: Local P2P mesh network architecture for an isolated citadel (Blackwall Citadel).
+8. `WIKI-ANTENA-SLIMJIM`: Coaxial 2m VHF (146 MHz) omnidirectional Slim Jim antenna (tripling range from 3 km to 25 km).
+9. `WIKI-ANTENA-YAGI-3E`: 3-element directional Yagi antenna (+7 dBi gain) for 50+ km links built with steel tape-measure elements.
+10. `WIKI-FILTRO-BIOARENA`: Slow biosand, gravel, and activated-carbon filter (20 liters/day bacterial and mechanical purification).
+11. `WIKI-BANCO-12V-OFFGRID`: Deep-cycle 12V battery bank wiring with ANL fuse protection.
+12. `WIKI-DESTILADOR-SOLAR`: Solar condensation still pit producing 1.5 liters/day of distilled water from soil or saltwater.
+13. `WIKI-REFUGIO-AFRAME`: Insulated A-frame thermal shelter (+10 deg C interior at 0 deg C exterior without fire).
 
 ---
 
-## 6. GUIA DE COMANDOS DE LINEA DE ORDENES
+## 6. COMMAND-LINE REFERENCE
 
 ```cmd
-:: 1. HUD TACTICO INTERACTIVO DE CAMPO
+:: 1. INTERACTIVE FIELD TACTICAL HUD
 saori.bat
 
-:: 2. CONSULTAS TACTICAS AL MOTOR LOCAL
-saori.bat query "hemorragia arterial pierna torniquete"
-saori.bat query "script powershell listar adaptadores caidos" --role coder
-saori.bat query "plan de contingencia sin agua por 7 dias" --role analyst
-saori.bat query "protocolo terremoto santiago" --voice
+:: 2. TACTICAL QUERIES TO THE LOCAL ENGINE
+saori.bat query "arterial leg bleeding tourniquet"
+saori.bat query "powershell script list down network adapters" --role coder
+saori.bat query "7-day no-water contingency plan" --role analyst
+saori.bat query "santiago earthquake protocol" --voice
 
-:: 3. CONSULTA DE PLANOS CONSTRUCTIVOS EN WIKI OFFLINE
+:: 3. OFFLINE WIKI BLUEPRINT LOOKUP
 saori.bat wiki
 saori.bat wiki antena
 saori.bat wiki auto
@@ -167,74 +167,74 @@ saori.bat wiki bano
 saori.bat wiki solar
 saori.bat wiki mesh
 
-:: 4. ESTUDIO MORSE, AUDIO Y CODIGOS Q
-saori.bat morse "MAYDAY SOS ATENCION"
+:: 4. MORSE STUDIO, AUDIO & Q-CODES
+saori.bat morse "MAYDAY SOS ATTENTION"
 saori.bat morse "... --- ... / .- -.-- ..- -.. .-"
 saori.bat morse "SOS" --audio
-saori.bat morse "SOS" --wav data\alerta.wav
+saori.bat morse "SOS" --wav data\alert.wav
 
-:: 5. FRECUENCIAS DE RADIO DE EMERGENCIA
+:: 5. EMERGENCY RADIO FREQUENCIES
 saori.bat radio "Bomberos"
 saori.bat radio "Canal 16"
 saori.bat radio "SENAPRED"
 
-:: 6. TELEMETRIA DE HARDWARE, BATERIA Y GPU
+:: 6. HARDWARE, BATTERY & GPU TELEMETRY
 saori.bat pc
 
-:: 7. PUENTE ANDROID ADB (SENSORES Y TELEMETRIA CELULAR)
+:: 7. ANDROID ADB BRIDGE (SENSORS & CELLULAR TELEMETRY)
 saori.bat android
 saori.bat android wifi
 saori.bat android cmd "getprop ro.product.model"
 
-:: 8. GESTION DE RED MALLADA P2P
+:: 8. P2P MESH NETWORK MANAGEMENT
 saori.bat mesh
-saori.bat mesh send "SITREP 01: Perimetro seguro, generador en linea"
+saori.bat mesh send "SITREP 01: Perimeter secure, generator online"
 
-:: 9. CONTROL DE VRAM Y FLOTA
+:: 9. VRAM & MODEL FLEET CONTROL
 saori.bat role coder
 saori.bat role analyst
 saori.bat role tactical
 saori.bat unload
 
-:: 10. SERVIDOR WEB TACTICO PARA SMARTPHONES Y TABLETS
+:: 10. TACTICAL WEB SERVER FOR SMARTPHONES & TABLETS
 saori.bat web --port 8090
 ```
 
 ---
 
-## 7. RESOLUCION DE PROBLEMAS OPERATIVOS (TROUBLESHOOTING)
+## 7. OPERATIONAL TROUBLESHOOTING
 
-### [FALLO]: El demonio Ollama no responde o rechaza la conexion
-* **Causa**: El proceso de fondo no se inicio o el puerto `11434` esta ocupado.
-* **Resolucion**:
+### [ISSUE]: Ollama daemon does not respond or refuses connections
+* **Cause**: Background daemon is not running or port `11434` is occupied.
+* **Resolution**:
   ```powershell
   Get-Process ollama -ErrorAction SilentlyContinue
   Start-Process -NoNewWindow ollama "serve"
   ```
 
-### [FALLO]: La memoria VRAM permanece ocupada tras finalizar consultas
-* **Causa**: Inferencia detenida sin senal de purga.
-* **Resolucion**: Ejecutar `saori.bat unload`. El comando envia `keep_alive: 0` al endpoint de API liberando el 100% de la memoria grafica.
+### [ISSUE]: VRAM remains allocated after queries finish
+* **Cause**: Inference stopped without a purge signal.
+* **Resolution**: Run `saori.bat unload`. This sends `keep_alive: 0` to the API endpoint, freeing 100% of GPU memory.
 
-### [FALLO]: Dispositivo Android no detectado en `saori.bat android`
-* **Causa**: Cable exclusivamente de carga, depuracion USB desactivada o falta de autorizacion RSA de clave de host.
-* **Resolucion**:
-  1. Habilitar **Opciones de desarrollador** > **Depuracion USB** en el telefono.
-  2. Conectar cable USB de transferencia de datos.
-  3. Desbloquear pantalla y marcar **"Permitir siempre desde esta computadora"**.
-  4. Reiniciar demonio ADB:
+### [ISSUE]: Android device not detected in `saori.bat android`
+* **Cause**: Charge-only USB cable, USB debugging disabled, or missing RSA host key authorization.
+* **Resolution**:
+  1. Enable **Developer Options** > **USB Debugging** on the phone.
+  2. Connect a data-capable USB cable.
+  3. Unlock the screen and check **"Always allow from this computer"**.
+  4. Restart the ADB daemon:
      ```cmd
      adb kill-server
      adb start-server
      adb devices
      ```
 
-### [FALLO]: Bloqueo de audio Morse en navegador movil
-* **Causa**: Politica de proteccion Autoplay de Web Audio API en navegadores moviles.
-* **Resolucion**: El operador debe realizar un toque en cualquier elemento de la pantalla antes de accionar el control de reproduccion de audio.
+### [ISSUE]: Morse audio blocked in mobile browser
+* **Cause**: Web Audio API autoplay restriction in mobile browsers.
+* **Resolution**: Tap anywhere on the screen before triggering audio playback.
 
 ---
 
-## 8. INTEGRIDAD Y LICENCIA
+## 8. INTEGRITY & LICENSE
 
-Este software ha sido disenado para uso en defensa civil, radioaficion y respuesta ante emergencias y catastrofes. El codigo se distribuye bajo licencia **MIT** de codigo abierto sin garantias implicitas de disponibilidad de red publica.
+This software is designed for civil defense, amateur radio, and emergency/disaster response. Source code is distributed under the open-source **MIT** license without implied guarantees of public network availability.
